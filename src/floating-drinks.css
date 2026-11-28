@@ -1,0 +1,36 @@
+/* Home-only cutout cards. Shared typography and all catalogue styles are unchanged. */
+#popular-products { gap:clamp(24px,3vw,44px); padding-top:26px; align-items:stretch; }
+.floating-drink { position:relative; isolation:isolate; min-width:0; padding:0 26px 28px; display:flex; flex-direction:column; color:#392c23; }
+.floating-drink-panel { position:absolute; inset:95px 0 0; z-index:-1; border-radius:38px 38px 28px 28px; background:linear-gradient(145deg,#efe4d5,#dfcbb4); box-shadow:0 15px 25px #38241712,inset 0 1px 0 #ffffff70; }
+.floating-drink:nth-child(2) .floating-drink-panel { background:linear-gradient(145deg,#eadac8,#d8bda0); }
+.floating-drink:nth-child(3) .floating-drink-panel { background:linear-gradient(145deg,#f1e7da,#e2d2bf); }
+.floating-drink-photo { position:relative; display:block; width:calc(100% + 52px); margin:0 -26px; padding:0; aspect-ratio:1; border:0; background:none; cursor:zoom-in; }
+.floating-drink-cutout { display:block; width:100%; height:100%; background-image:url('/drinks-cutouts-v1.png'); background-size:300% 100%; background-position:var(--drink-position) center; background-repeat:no-repeat; filter:drop-shadow(0 20px 12px #17200f38); }
+.floating-favorite { position:absolute; right:10px; top:94px; width:40px; height:40px; padding:0; display:grid; place-items:center; border:1px solid #ffffff40; border-radius:50%; color:#fff9e9; background:#35402bc9; }
+.floating-favorite[aria-pressed=true] .icon { fill:white; stroke:white; }
+.floating-zoom { position:absolute; bottom:20px; left:0; display:grid; place-items:center; width:34px; height:34px; border-radius:50%; color:#fff9e9; background:#35402b80; }
+.floating-drink-copy { display:flex; flex:1; flex-direction:column; padding-top:12px; }
+.floating-drink-copy h3 { font-family:var(--serif); font-size:clamp(1.7rem,2.7vw,2.5rem); line-height:1.12; letter-spacing:-.04em; color:inherit; margin:0 0 14px; }
+.floating-drink-copy .product-title-button { text-align:left; font:inherit; color:inherit; }
+.floating-drink-copy p { font-size:.85rem; line-height:1.65; color:#665043; margin:0 0 18px; }
+.floating-drink-size { font-size:.85rem; margin-top:auto; color:#665043; }
+.floating-drink-bottom { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:12px; padding-top:16px; border-top:1px solid #68462c25; }
+.floating-drink-bottom strong { font-family:var(--serif); font-size:clamp(1.25rem,2vw,1.8rem); line-height:1.2; letter-spacing:-.035em; }
+.floating-add { display:grid; place-items:center; width:52px; height:52px; flex-shrink:0; border:0; border-radius:50%; background:#fff5df; color:#30291d; box-shadow:0 5px 10px #23301920; }
+.floating-add .icon { width:25px; height:25px; }
+.floating-add:disabled { opacity:.5; cursor:not-allowed; }
+.floating-favorite,.floating-zoom { background:#49372cd9; }
+.floating-drink-cutout { filter:drop-shadow(0 16px 14px #50351f29); }
+.floating-add { background:#392c23; color:#fff5e6; box-shadow:0 5px 10px #38241718; }
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .floating-drink-cutout { transition:transform .35s ease; }
+  .floating-drink-photo:hover .floating-drink-cutout { transform:translateY(-7px) rotate(-2deg); }
+  .floating-add { transition:transform .2s; }
+  .floating-add:hover { transform:scale(1.08); }
+}
+@media(max-width:760px) {
+  #popular-products { display:grid; grid-template-columns:1fr; max-width:420px; margin-inline:auto; gap:34px; }
+  .floating-drink { padding-inline:26px; }
+  .floating-drink-copy h3 { font-size:2rem; }
+  .floating-drink-bottom strong { font-size:1.65rem; }
+}

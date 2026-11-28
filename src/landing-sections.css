@@ -1,0 +1,73 @@
+/* Approved section directions: About 1A, Atmosphere 2B, Reviews 3B, Booking 4A.
+   Scoped modifiers leave hero, product cards, shop pages and WebGL untouched. */
+.story.story-editorial {
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(36px, 8vw, 120px);
+  padding-block: clamp(64px, 8vw, 116px);
+}
+.story-editorial .story-visual {width: 100%; max-width: 490px; justify-self: center;}
+.story-editorial .story-visual img {width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 50% 50% 8px 8px;}
+.story-editorial .story-copy h2 {font-size: clamp(38px, 4.4vw, 68px); line-height: 1.08; max-width: 520px;}
+.story-editorial .story-copy > p:not(.eyebrow) {font-size: 16px; line-height: 1.85; max-width: 490px;}
+.story-editorial .story-tags {border: 0; padding-top: 24px; gap: 10px; flex-wrap: wrap;}
+.story-editorial .story-tags span {background: transparent; border: 1px solid var(--line); padding: 10px 16px; font-size: 13px;}
+
+.comfort-gallery.atmosphere-editorial {display: grid; grid-template-columns: .8fr 1.6fr; gap: clamp(28px, 5vw, 76px); align-items: center; padding-block: 32px 100px;}
+.atmosphere-editorial .section-heading {display: block; margin: 0;}
+.atmosphere-editorial .section-heading h2 {font-size: clamp(34px, 3.6vw, 56px); line-height: 1.14; margin-bottom: 24px;}
+.atmosphere-editorial .section-heading p {font-size: 16px; line-height: 1.8;}
+.atmosphere-editorial .comfort-grid {grid-template-columns: 1.15fr 1fr; grid-template-rows: 180px 140px 120px; gap: 16px;}
+.atmosphere-editorial .comfort-grid figure {margin: 0; grid-column: auto; grid-row: auto;}
+.atmosphere-editorial .comfort-grid figure:first-child {grid-column: 1; grid-row: 1 / 3;}
+.atmosphere-editorial .comfort-grid figure:nth-child(2) {grid-column: 2; grid-row: 1;}
+.atmosphere-editorial .comfort-grid figure:nth-child(3) {grid-column: 2; grid-row: 2 / 4;}
+.atmosphere-editorial .comfort-grid figure:nth-child(4) {grid-column: 1; grid-row: 3;}
+.atmosphere-editorial .comfort-photo {border-radius: 12px;}
+.atmosphere-editorial .comfort-photo svg {width: 100%; height: 100%; display: block;}
+
+.guest-stories.reviews-cinematic {position: relative; isolation: isolate; overflow: hidden; border-radius: 18px; padding: clamp(32px, 5vw, 72px); background: #27190f; color: #fff2df;}
+.reviews-cinematic::before {content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #25170fd9 0%, #25170f99 40%, #25170f10 100%), url('/reviews-window-v1.png') center / cover;}
+.reviews-cinematic .guest-layout {width: 100%; padding: 0; display: block;}
+.reviews-cinematic .guest-layout > div:first-child {max-width: 560px;}
+.reviews-cinematic .guest-layout h2 {font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: .15em; text-transform: uppercase; color: #e4bc90; margin-bottom: 24px;}
+.reviews-cinematic .guest-slider {max-width: 620px;}
+.reviews-cinematic .review-card {background: transparent; border: 0; box-shadow: none; padding: 0; margin: 0;}
+.reviews-cinematic .review-quotation {display: block; font: 72px/.7 var(--serif); color: #e4bc90; margin-top: 24px;}
+.guest-stories.reviews-cinematic .review-card blockquote {font: 400 clamp(25px, 2.6vw, 40px)/1.35 var(--serif); color: #fff2df; min-height: 4.1em; margin-block: 12px 24px;}
+.guest-stories.reviews-cinematic .review-card figcaption strong {color: #fff2df;}
+.guest-stories.reviews-cinematic .review-card figcaption span,.guest-stories.reviews-cinematic .review-page {color: #d3bfaa;}
+.reviews-cinematic .review-bottom {justify-content: flex-start; gap: 32px; margin-top: 28px;}
+.reviews-cinematic .circle-button {background: transparent; color: #fff2df; border-color: #bea18370;}
+.reviews-cinematic .circle-button:hover {background: #ffffff18;}
+.reviews-cinematic .guest-slider:focus-visible {outline: 2px solid #edc89c; outline-offset: 10px;}
+
+.booking.booking-photo {grid-template-columns: 1.1fr 1fr; gap: 0; align-items: stretch; padding-block: clamp(64px, 8vw, 116px);}
+.booking-photo .booking-copy {position: relative; isolation: isolate; overflow: hidden; border-radius: 18px 0 0 18px; padding: clamp(28px, 4vw, 54px); display: flex; flex-direction: column; justify-content: end; min-height: 580px; color: #fff2df;}
+.booking-photo .booking-backdrop {position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover;}
+.booking-photo .booking-copy::after {content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, #20170c08, #20170c6b 35%, #20170ceb);}
+.booking-photo .booking-copy h2 {font-size: clamp(30px, 3vw, 44px); line-height: 1.12; color: #fff2df; max-width: 440px;}
+.booking-photo .booking-copy h2 em,.booking-photo .booking-copy .eyebrow {color: #e9c296;}
+.booking-photo .booking-copy > p:not(.eyebrow) {font-size: 14px; line-height: 1.7; color: #ebddcc; max-width: 440px;}
+.booking-photo .visit-details {margin-top: 24px; gap: 12px;}
+.booking-photo .visit-details span,.booking-photo .visit-details .icon {color: #ebddcc;}
+.booking-photo .visit-details strong {color: #fff2df;}
+.booking-photo .booking-form {border-radius: 0 18px 18px 0; padding: clamp(28px, 4vw, 54px); background: var(--surface); align-content: center; box-shadow: none;}
+.booking-photo .booking-form h3 {font-size: clamp(26px, 2.8vw, 38px); margin-bottom: 24px;}
+.booking-photo .booking-form label {grid-column: 1 / -1;}
+.booking-photo .booking-form .button {margin-top: 8px;}
+.booking-photo .form-hint:empty {display: none;}
+
+@media(max-width: 760px) {
+  .story.story-editorial {grid-template-columns: 1fr; gap: 32px;}
+  .story-editorial .story-visual {max-width: 380px;}
+  .story-editorial .story-visual img {aspect-ratio: 5 / 6;}
+  .comfort-gallery.atmosphere-editorial {grid-template-columns: 1fr; gap: 28px; padding-bottom: 56px;}
+  .atmosphere-editorial .comfort-grid {grid-template-rows: 145px 110px 100px; gap: 10px;}
+  .guest-stories.reviews-cinematic {padding: 30px 24px; border-radius: 14px;}
+  .reviews-cinematic::before {background-image: linear-gradient(90deg,#25170ff2,#25170fc9),url('/reviews-window-v1.png');}
+  .guest-stories.reviews-cinematic .review-card blockquote {min-height: 6.8em;}
+  .booking.booking-photo {grid-template-columns: 1fr;}
+  .booking-photo .booking-copy {min-height: 460px; border-radius: 16px 16px 0 0; padding: 28px;}
+  .booking-photo .booking-form {border-radius: 0 0 16px 16px; padding: 28px 22px;}
+}

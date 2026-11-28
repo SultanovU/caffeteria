@@ -1,0 +1,152 @@
+/* Visual-only finishing pass. No changes to ordering, account or scene behavior. */
+/* Editorial decoration is CSS-only, non-interactive and adds no asset downloads. */
+body .popular-section {position: relative; isolation: isolate;}
+body .popular-section::before {content: ""; position: absolute; top: 26px; right: 12%; width: 145px; height: 139px; border: 6px double #a56f3b; border-radius: 48% 52% 46% 54%; opacity: .10; transform: rotate(-23deg); pointer-events: none; z-index: -1; box-shadow: 2px 3px 0 1px #a56f3b44;}
+body .story-editorial {position: relative; isolation: isolate; overflow: hidden;}
+body .story-editorial::before {content: ""; position: absolute; inset: 10% -10% 0 38%; z-index: -1; pointer-events: none; opacity: .055; filter: blur(7px); transform: skewY(-24deg); background: linear-gradient(90deg, transparent 46%, #745238 47% 50%, transparent 51%), repeating-linear-gradient(0deg, transparent 0 115px, #745238 118px 135px, transparent 138px 250px);}
+body .atmosphere-editorial .comfort-grid figure {position: relative;}
+body .gallery-folio {position: absolute; z-index: 1; top: 12px; left: 12px; padding: 5px 8px; border-radius: 2px; color: #493728; background: #fff5e4ed; font: 12px/1.3 var(--serif); letter-spacing: .12em; pointer-events: none;}
+body .atmosphere-editorial .section-heading .gallery-margin-note {font-family: var(--serif); font-size: 24px; font-style: italic; color: var(--accent); margin-top: 34px; transform: rotate(-5deg); max-width: 240px; line-height: 1.4;}
+body .reviews-cinematic .review-card {position: relative; background: #f5ead7; background-image: repeating-linear-gradient(0deg, #80624606 0 1px, transparent 1px 4px); border: 1px solid #fff7e9; border-radius: 3px; padding: clamp(24px, 3vw, 40px); box-shadow: 0 14px 35px #160e102b;}
+body .guest-stories.reviews-cinematic .review-card blockquote {color: #38291f; font-size: clamp(23px, 2.4vw, 32px); min-height: 5.6em;}
+body .guest-stories.reviews-cinematic .review-card figcaption strong {color: #68422e; font-family: var(--serif); font-style: italic; font-size: 19px;}
+body .guest-stories.reviews-cinematic .review-card figcaption span {color: #756454;}
+body .footer-main.footer-with-invitation {display: grid; grid-template-columns: 1fr minmax(260px,340px) 1fr; gap: clamp(28px,5vw,70px); align-items: center;}
+body .coffee-invitation {position: relative; background: #f5ead7; color: #463529; padding: 30px 24px; text-align: center; filter: drop-shadow(0 8px 12px #120c0a22);}
+body .coffee-invitation::before,body .coffee-invitation::after {content: ""; position: absolute; left: 0; right: 0; height: 8px; background: linear-gradient(135deg, #f5ead7 50%, transparent 50%) 0 0/12px 12px, linear-gradient(225deg, #f5ead7 50%, transparent 50%) 0 0/12px 12px; pointer-events: none;}
+body .coffee-invitation::after {bottom: -8px;}
+body .coffee-invitation::before {top: -8px; transform: rotate(180deg);}
+body .invitation-mark {display: inline-block; color: #956442; margin-bottom: 12px;}
+body .app-footer .coffee-invitation h3 {font: 22px/1.2 var(--serif); color: #463529; margin: 0 0 20px;}
+body .coffee-invitation ol {list-style: none; padding: 16px 0; margin: 0; border-block: 1px dashed #a58e72;}
+body .coffee-invitation li {display: flex; justify-content: space-between; text-align: left; gap: 12px; padding: 5px 0; font-size: 13px;}
+body .invitation-total {display: flex; justify-content: space-between; gap: 12px; font-size: 13px; padding-top: 16px;}
+body .app-footer .coffee-invitation p {font-size: 12px; line-height: 1.7; color: #6c5746; margin: 20px 0 14px;}
+body .coffee-invitation a {font-size: 13px; color: #463529; text-decoration: underline; text-underline-offset: 5px;}
+@media(max-width:760px) {
+ body .footer-main.footer-with-invitation {grid-template-columns: 1fr; gap: 38px;}
+ body .coffee-invitation {width: min(100%,340px); box-sizing: border-box; justify-self: center;}
+ body .popular-section::before {width: 95px; height: 92px; right: 2%; top: 10px;}
+ body .guest-stories.reviews-cinematic .review-card {padding: 22px 20px;}
+ body .guest-stories.reviews-cinematic .review-card blockquote {min-height: 7em; font-size: 23px;}
+ body .atmosphere-editorial .section-heading .gallery-margin-note {margin-top: 18px; font-size: 21px;}
+}
+body {--space-section: clamp(56px, 6vw, 88px);}
+body .icon {stroke-width: 1.65;}
+body .button {min-height: 46px;}
+body .text-link {gap: 14px;}
+body .popular-section .section-heading h2 {font-size: clamp(34px, 4vw, 58px); line-height: 1.1;}
+body .floating-drink-panel {box-shadow: none; border-radius: 18px;}
+body .floating-drink-copy > p {line-height: 1.7; font-size: 14px;}
+body .floating-drink-copy h3 {font-size: clamp(22px, 2.2vw, 30px);}
+body .floating-drink-bottom {align-items: center;}
+body .floating-favorite,body .favorite-button,body .floating-add,body .zoom-badge {width: 42px; height: 42px; display: inline-grid; place-items: center;}
+body .floating-favorite .icon,body .favorite-button .icon,body .floating-add .icon,body .zoom-badge .icon {width: 20px; height: 20px;}
+
+body .story.story-editorial {padding-block: var(--space-section);}
+body .story-editorial .story-visual {max-width: 420px;}
+body .story-editorial .story-copy h2 {font-size: clamp(36px, 4vw, 58px);}
+body .story-editorial .story-copy > p:not(.eyebrow) {max-width: 44ch; line-height: 1.85;}
+body .story-editorial .story-visual img,body .atmosphere-editorial .comfort-photo {filter: saturate(.82) contrast(.97);}
+body .comfort-gallery.atmosphere-editorial {padding-block: 12px var(--space-section);}
+body .atmosphere-editorial .section-heading h2 {font-size: clamp(32px, 3.3vw, 48px);}
+body .atmosphere-editorial .comfort-grid {gap: 16px;}
+body .guest-stories.reviews-cinematic {padding: clamp(28px, 4vw, 52px);}
+body .guest-stories.reviews-cinematic .review-card blockquote {font-size: clamp(25px, 2.7vw, 37px); line-height: 1.4; margin-top: 0;}
+body .reviews-cinematic .guest-layout h2 {margin-bottom: 22px;}
+body .reviews-cinematic .review-card figcaption strong {font-size: 13px; font-weight: 600;}
+body .reviews-cinematic .review-card figcaption span,body .reviews-cinematic .review-page {font-size: 12px;}
+body .reviews-cinematic .review-bottom {justify-content: flex-start; gap: 24px; margin-top: 22px;}
+body .reviews-cinematic .circle-button {width: 44px; height: 44px;}
+body .booking.booking-photo {padding-block: var(--space-section);grid-template-columns: 1fr 1.05fr;}
+body .booking-photo .booking-copy {min-height: 510px; padding: clamp(28px, 3.5vw, 44px);}
+body .booking-photo .booking-copy h2 {font-size: clamp(30px, 3vw, 42px);}
+body .booking-photo .booking-copy .visit-details {font-size: 13px;}
+body .booking-photo .booking-form {padding: clamp(24px, 3vw, 42px); gap: 18px;}
+body .booking-photo .booking-form h3 {font-size: clamp(26px, 2.4vw, 34px); margin-bottom: 0;}
+body .booking-photo .booking-intro {grid-column: 1/-1; color: var(--muted); font-size: 14px; line-height: 1.7; margin: 0 0 6px;}
+body .booking-photo .booking-form label {grid-column: auto; font-size: 13px;}
+body .booking-photo .booking-form .span-full {grid-column: 1/-1;}
+body .booking-photo .booking-form input,body .booking-photo .booking-form select {border-radius: 10px; min-height: 48px; font-size: 14px; padding: 12px;}
+
+body .shop-redesign .page-heading h1 {font-size: clamp(36px, 4vw, 58px); line-height: 1.1;}
+body .shop-redesign .page-heading {padding-block: 42px 30px;}
+body .shop-redesign .button {border-radius: 12px;}
+body .shop-redesign .menu-toolbar {gap: 12px; font-size: 13px;}
+body .shop-redesign .filter-button {font-size: 12px; padding: 10px 12px; background: transparent;}
+body .shop-redesign .menu-section-title {margin-bottom: 18px;}
+body .shop-redesign .menu-section-title h2 {font-size: 27px;}
+body .shop-redesign .classic-card {display: flex; flex-direction: column; height: 100%;}
+body .shop-redesign .classic-card .product-photo {aspect-ratio: 4/3; border-radius: 14px;}
+body .shop-redesign .classic-content {flex: 1; display: flex; flex-direction: column; padding-top: 16px;}
+body .shop-redesign .classic-content h3 {font-size: 17px; font-weight: 600; line-height: 1.35;}
+body .shop-redesign .classic-content p {font-size: 13px; line-height: 1.65;}
+body .shop-redesign .classic-bottom {margin-top: auto; padding-top: 16px; align-items: center;}
+body .shop-redesign .classic-bottom strong {font-size: 17px; font-variant-numeric: tabular-nums;}
+body .shop-redesign .classic-size {padding-bottom: 12px;}
+body .shop-redesign .favorite-button {background: #35291fe0; color: #fff8ed; border: 1px solid #ffffff25;}
+body .shop-redesign .product-tag {font-size: 11px; padding: 7px 10px;}
+body .shop-redesign .cart-panel {box-shadow: none; background: transparent; border: 0;}
+body .shop-redesign .cart-item {padding-block: 20px; gap: 18px; border-bottom: 1px solid var(--line);}
+body .shop-redesign .cart-item h3 {font-size: 17px; line-height: 1.4;}
+body .shop-redesign .cart-item p {font-size: 13px;}
+body .shop-redesign .order-summary {box-shadow: none; border: 1px solid var(--line); border-radius: 16px; padding: 28px;}
+body .shop-redesign .summary-total {border-top-style: solid; padding-top: 18px; font-size: 17px;}
+body .shop-redesign .summary-total strong {font-size: 24px; font-variant-numeric: tabular-nums;}
+body .shop-redesign .status-pill {font-size: 11px; font-weight: 500; padding: 6px 10px;}
+body .shop-redesign .status-processing {background: #ead9bd; color: #624723;}
+body .shop-redesign .status-received {background: #dce3d4; color: #3c4e35;}
+body .shop-redesign .status-cancelled {background: #ead9d3; color: #754637;}
+body .shop-redesign .account-card,body .shop-redesign .profile-orders {border-radius: 16px; padding: 28px; box-shadow: none; background: var(--surface);}
+body .shop-redesign .member-card .eyebrow {font-size: 10px; letter-spacing: .16em; color: var(--muted);}
+body .shop-redesign .account-card h2 {font-size: 30px;}
+body .shop-redesign .account-details {line-height: 1.6;}
+body .shop-redesign .account-details span {font-size: 12px; color: var(--muted);}
+body .shop-redesign .account-details strong {font-size: 15px; font-weight: 500;}
+body .shop-redesign .profile-side-nav button {border-radius: 10px; min-height: 44px;}
+body .shop-redesign .empty-state,body .shop-redesign .profile-locked {border: 0; box-shadow: none; background: transparent; padding: 36px 20px; line-height: 1.75;}
+body .shop-redesign .profile-locked > .icon {width: 32px; height: 32px; color: var(--accent);}
+/* Audit corrections: preserve the approved composition and improve legibility. */
+body .atmosphere-editorial .comfort-grid {grid-template-rows: 180px 140px 240px;}
+body .atmosphere-editorial .comfort-grid figure:nth-child(4) svg {object-position: center top;}
+body .shop-redesign .classic-content p,
+body .shop-redesign .classic-size,
+body .shop-redesign .account-details span {color: color-mix(in srgb, var(--ink) 78%, var(--surface));}
+body .shop-redesign .classic-bottom .add-button {border: 1px solid color-mix(in srgb, var(--ink) 38%, var(--surface)); background: var(--soft); color: var(--ink); width:44px; height:44px;}
+body .shop-redesign .classic-bottom .add-button:hover {background: var(--ink); color: var(--surface);}
+body .shop-redesign .member-card {padding-bottom: 16px;}
+body .shop-redesign .account-details {margin-top: 0; padding-top: 0; border-top: 0;}
+body .shop-redesign .account-details > div {padding-block: 12px;}
+body .shop-redesign .account-details > div:first-child {border-top: 0;}
+body .shop-redesign .receipt-masthead {padding-bottom: 14px; margin-bottom: 18px;}
+body .shop-redesign .receipt-masthead strong {font-size: 20px;}
+body .shop-redesign .receipt-masthead span {font-size: 10px;}
+@media(max-width: 760px) {
+ body .atmosphere-editorial .comfort-grid {grid-template-rows: 145px 110px 190px;}
+ body .shop-redesign .profile-side-nav {gap: 8px; scrollbar-width: none; padding-bottom: 0;}
+ body .shop-redesign .profile-side-nav::-webkit-scrollbar {display: none;}
+ body .shop-redesign .profile-side-nav button {padding: 12px 14px;}
+ body[data-page="menu"] .shop-redesign .category-tabs {gap: 10px; padding-block: 10px; scrollbar-width: none;}
+ body .shop-redesign .category-tabs::-webkit-scrollbar {display:none;}
+ body .shop-redesign .category-tabs button {padding: 10px 14px; gap: 8px; border: 1px solid var(--line); border-radius: 24px; white-space: nowrap;}
+ body .shop-redesign .category-tabs button.is-active {background: var(--ink); color: var(--surface); border-color: var(--ink);}
+ body .shop-redesign .category-tabs button.is-active:before {display: none;}
+ body .shop-redesign .category-tabs small {margin-left: 2px; opacity: .75;}
+ body .shop-redesign .classic-content h3 {font-size: 15px; min-height: 2.7em;}
+ body .shop-redesign .classic-content p {display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 3.3em !important; height: 3.3em; margin-block: 6px 10px;}
+ body .shop-redesign .classic-size {margin: 0; padding-bottom: 0;}
+ body .shop-redesign .classic-bottom {padding-top: 12px; gap: 6px;}
+ body .shop-redesign .classic-bottom strong {font-size: 14px;}
+ /* Join the basket strip to navigation rather than floating over two rows. */
+ body[data-page="menu"] .mini-cart {bottom: calc(64px + env(safe-area-inset-bottom)); left: 0; transform: none; width: 100%; max-width: none; border-radius: 0; padding: 10px 18px; min-height: 44px; box-shadow: none;}
+ body .mobile-nav {height: calc(64px + env(safe-area-inset-bottom)); box-sizing: border-box;}
+ body.has-mini-cart main {padding-bottom: calc(124px + env(safe-area-inset-bottom));}
+ body .booking.booking-photo {grid-template-columns: 1fr;}
+ body .booking-photo .booking-copy {min-height: 380px;}
+ body .booking-photo .booking-form {padding: 26px 22px;}
+ body .booking-photo .booking-form label {grid-column: 1/-1;}
+ body .guest-stories.reviews-cinematic .review-card blockquote {min-height: 0;}
+ body .shop-redesign .page-heading {padding-block: 30px 24px;}
+ body .shop-redesign .account-card,body .shop-redesign .profile-orders,body .shop-redesign .order-summary {padding: 22px;}
+ body .shop-redesign .cart-item {gap: 12px;}
+}

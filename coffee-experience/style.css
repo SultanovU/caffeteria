@@ -1,0 +1,28 @@
+#coffee-stage.ritual-stage{position:relative;height:100dvh;min-height:620px;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 65% 45%,#443027 0%,#26170f 48%,#1a0f0a 100%);color:#f3e5d0;touch-action:pan-y;font-family:var(--sans,'Manrope','Segoe UI',Arial,sans-serif)}
+.ritual-stage canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}
+.ritual-copy{position:absolute;z-index:2;left:7%;top:20%;width:32%;pointer-events:none;will-change:opacity,transform,filter}
+.ritual-kicker{font-size:12px;letter-spacing:.24em;color:#c98b4a;margin:0 0 28px}.ritual-heading{font:400 clamp(2.6rem,4.4vw,5.8rem)/1.06 var(--serif,Georgia,serif);letter-spacing:-.045em;margin:0 0 25px;text-wrap:balance}.ritual-description{color:#c7b3a0;font-size:16px;line-height:1.75;max-width:330px;margin:0}.ritual-letter{display:inline-block;white-space:pre}
+.ritual-footer{position:absolute;z-index:3;left:7%;right:7%;bottom:12%;display:flex;align-items:end;justify-content:space-between;gap:24px}.ritual-step{font-size:12px;letter-spacing:.2em;color:#c98b4a}.ritual-hint{font-size:13px;color:#c7b3a0;margin:12px 0}.ritual-meter{height:1px;width:170px;background:#ffffff24}.ritual-meter span{display:block;height:1px;background:#c98b4a;transform-origin:left;transform:scaleX(0)}
+.ritual-order{display:inline-flex;text-decoration:none;color:#201109;background:#d5a572;border-radius:40px;padding:17px 28px;font-size:16px;transition:opacity .2s;opacity:0;pointer-events:none}.ritual-order:focus-visible,.ritual-skip:focus-visible{outline:2px solid #f3e5d0;outline-offset:5px}.ritual-skip{position:absolute;right:6%;top:6%;z-index:3;color:#c7b3a0;text-decoration:none;border-bottom:1px solid #ffffff35;padding:10px 0;font-size:13px}.ritual-fallback{display:none;position:absolute;right:10%;top:47%;max-width:260px;line-height:1.7;color:#c7b3a0}.ritual-stage[data-engine=fallback] .ritual-fallback{display:block}
+@media(max-width:760px){#coffee-stage.ritual-stage{min-height:580px}.ritual-copy{left:7%;top:11%;width:86%}.ritual-kicker{margin-bottom:14px;font-size:11px}.ritual-heading{font-size:clamp(2.2rem,9vw,3.5rem);max-width:330px;margin-bottom:14px}.ritual-description{font-size:14px;line-height:1.65;max-width:290px}.ritual-footer{bottom:18%;align-items:center}.ritual-meter{width:95px}.ritual-hint{font-size:11px;max-width:120px}.ritual-order{font-size:14px;padding:13px 20px}.ritual-skip{top:3%;font-size:12px}.ritual-fallback{top:52%;left:7%;right:7%}}
+@media(prefers-reduced-motion:reduce){.ritual-copy{filter:none!important;transform:none!important}.ritual-order{transition:none}}
+/* Keep copy and controls clear of the cup on narrow viewports. */
+/* Selected cafe backdrop; all moving objects remain real-time WebGL. */
+#coffee-stage.ritual-stage{background-color:#281a12;background-image:linear-gradient(90deg,#19100be0,#19100b80 40%,#19100b20 72%),url('/coffee-cafe-background.png');background-size:cover;background-position:center;color:#fff3df}
+.ritual-copy{padding:28px 24px 28px 0;text-shadow:0 2px 20px #160d0980}
+.ritual-kicker,.ritual-step{color:#e9bc88}
+.ritual-description,.ritual-hint,.ritual-skip,.ritual-fallback{color:#eadbca}
+.ritual-meter{background:#eadbca45}.ritual-meter span{background:#e9bc88}
+.ritual-skip{border-color:#eadbca65}
+.ritual-order{background:#edc89c;color:#302015;box-shadow:0 8px 30px #170c0930}
+.ritual-order:focus-visible,.ritual-skip:focus-visible{outline-color:#fff3df}
+@media(max-width:760px){
+ #coffee-stage.ritual-stage{height:calc(100svh - 140px);min-height:620px;background-image:linear-gradient(180deg,#19100bdc,#19100b4d 45%,#19100b9e),url('/coffee-cafe-background.png')}
+ .ritual-copy{top:10%;left:6%;width:88%;padding-top:16px}
+ .ritual-kicker{font-size:10px;letter-spacing:.18em;margin-bottom:12px}
+ .ritual-heading{font-size:clamp(2rem,8vw,3rem);margin-bottom:12px}
+ .ritual-description{font-size:13px;line-height:1.6;max-width:270px}
+ .ritual-footer{left:6%;right:6%;bottom:6%;gap:16px}
+ .ritual-order{padding:15px 23px}
+ .ritual-skip{top:3%;right:6%}
+}
